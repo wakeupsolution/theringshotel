@@ -9,280 +9,421 @@ export default function AboutPage() {
   const lightGold = "#F5D58D";
 
   return (
-    <main
-      style={{
-        width: "100%",
-        background: cream,
-        overflow: "hidden",
-      }}
-    >
-      {/* =====================================================
-          SECTION 1 - ABOUT PAGE BANNER
-      ===================================================== */}
+    <main className="about-page">
+      <style jsx>{`
+        .about-page {
+          width: 100%;
+          background: ${cream};
+          overflow-x: clip;
+        }
 
-     {/* =========================================
-    ABOUT PAGE - ELEGANT HOTEL BANNER
-========================================= */}
+        /* SECTION 1 - BANNER */
+        .about-banner {
+          width: 100%;
+          height: 460px;
+          position: relative;
+          overflow: hidden;
+          background: ${navy};
+        }
 
-<section
-  style={{
-    width: "100%",
-    height: "460px",
-    position: "relative",
-    overflow: "hidden",
-    background: "#16284C",
-  }}
->
-  {/* BACKGROUND IMAGE */}
-  <Image
-    src="/alterbanner.png"
-    alt="The Rings Hotel"
-    fill
-    priority
-    sizes="100vw"
-    style={{
-      objectFit: "cover",
-      objectPosition: "center",
-    }}
-  />
+        .about-banner-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            90deg,
+            rgba(12, 25, 48, 0.88),
+            rgba(12, 25, 48, 0.55) 50%,
+            rgba(12, 25, 48, 0.18)
+          );
+          z-index: 1;
+        }
 
-  {/* DARK OVERLAY */}
-  <div
-    style={{
-      position: "absolute",
-      inset: 0,
-      background:
-        "linear-gradient(90deg, rgba(12,25,48,0.88), rgba(12,25,48,0.55) 50%, rgba(12,25,48,0.18))",
-    }}
-  />
+        .about-banner-content {
+          position: relative;
+          height: 100%;
+          z-index: 2;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          padding: 110px 10% 20px;
+          box-sizing: border-box;
+        }
 
-  {/* LEFT CONTENT */}
-  <div
-    style={{
-      position: "absolute",
-      inset: 0,
-      zIndex: 2,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "flex-start",
-      padding: "110px 10% 20px",
-    }}
-  >
-    <div
-      style={{
-        textAlign: "left",
-        maxWidth: "650px",
-      }}
-    >
-      {/* MAIN TITLE */}
-      <h1
-        style={{
-          color: "#F2E8D0",
-          fontFamily: "var(--font-heading), serif",
-          fontSize: "clamp(48px, 5.5vw, 72px)",
-          fontWeight: "500",
-          lineHeight: "1.15",
-          margin: 0,
-        }}
-      >
-        About
-      </h1>
+        .about-banner-inner {
+          text-align: left;
+          max-width: 650px;
+        }
 
-      <h2
-        style={{
-          color: "#D6A62E",
-          fontFamily: "var(--font-heading), serif",
-          fontSize: "clamp(42px, 5vw, 65px)",
-          fontWeight: "500",
-          fontStyle: "italic",
-          lineHeight: "1.2",
-          margin: "0",
-        }}
-      >
-        The Rings Hotel
-      </h2>
+        .about-banner-title {
+          color: ${cream};
+          font-family: var(--font-heading), serif;
+          font-size: clamp(48px, 5.5vw, 72px);
+          font-weight: 500;
+          line-height: 1.15;
+          margin: 0;
+        }
 
-      {/* GOLD DIVIDER */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "12px",
-          margin: "25px 0",
-        }}
-      >
-        <span
+        .about-banner-subtitle {
+          color: ${gold};
+          font-family: var(--font-heading), serif;
+          font-size: clamp(42px, 5vw, 65px);
+          font-weight: 500;
+          font-style: italic;
+          line-height: 1.2;
+          margin: 0;
+        }
+
+        .about-banner-divider {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin: 25px 0;
+        }
+
+        .about-banner-tagline {
+          color: ${cream};
+          font-family: var(--font-body), sans-serif;
+          font-size: 16px;
+          letter-spacing: 1px;
+          line-height: 1.7;
+          margin: 0;
+        }
+
+        /* SECTION 2 - ABOUT */
+        .about-story {
+          width: 100%;
+          padding: 110px 7%;
+          background: ${cream};
+          box-sizing: border-box;
+        }
+
+        .about-story-grid {
+          max-width: 1250px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+          gap: 75px;
+        }
+
+        .about-image-frame {
+          position: relative;
+          width: 100%;
+          height: 550px;
+          padding: 12px;
+          border: 1px solid ${gold};
+          box-sizing: border-box;
+        }
+
+        .about-image-inner {
+          width: 100%;
+          height: 100%;
+          position: relative;
+          overflow: hidden;
+          background: ${navy};
+        }
+
+        .about-corner-tl {
+          position: absolute;
+          top: -8px;
+          left: -8px;
+          width: 75px;
+          height: 75px;
+          border-top: 3px solid ${gold};
+          border-left: 3px solid ${gold};
+          pointer-events: none;
+        }
+
+        .about-corner-br {
+          position: absolute;
+          bottom: -8px;
+          right: -8px;
+          width: 75px;
+          height: 75px;
+          border-bottom: 3px solid ${gold};
+          border-right: 3px solid ${gold};
+          pointer-events: none;
+        }
+
+        .about-eyebrow {
+          color: ${gold};
+          font-size: 12px;
+          letter-spacing: 5px;
+          font-weight: 700;
+          margin: 0 0 20px;
+        }
+
+        .about-heading {
+          font-family: var(--font-heading), serif;
+          font-size: clamp(36px, 4vw, 56px);
+          color: ${navy};
+          font-weight: 500;
+          line-height: 1.2;
+          margin: 0 0 25px;
+        }
+
+        .about-copy {
+          color: #555555;
+          font-size: 15px;
+          line-height: 2;
+          margin: 0 0 20px;
+          font-family: var(--font-body), sans-serif;
+        }
+
+        .about-copy--last {
+          margin-bottom: 35px;
+        }
+
+        /* SECTION 3 - VISION & MISSION */
+        .about-vm {
+          width: 100%;
+          padding: 100px 7% 115px;
+          background: ${navy};
+          position: relative;
+          box-sizing: border-box;
+        }
+
+        .about-vm-inner {
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+
+        .about-vm-header {
+          text-align: center;
+          margin-bottom: 65px;
+        }
+
+        .about-vm-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+
+        .about-vm-card {
+          position: relative;
+          padding: 55px 45px;
+          min-height: 310px;
+          border: 1px solid rgba(214, 166, 46, 0.55);
+          background: linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.07),
+            rgba(255, 255, 255, 0.015)
+          );
+          box-sizing: border-box;
+          overflow: hidden;
+        }
+
+        .about-vm-letter {
+          position: absolute;
+          right: 25px;
+          bottom: 15px;
+          color: rgba(214, 166, 46, 0.12);
+          font-size: 90px;
+          font-family: var(--font-heading), serif;
+          line-height: 1;
+          pointer-events: none;
+        }
+
+        /* TABLET & MOBILE */
+        @media (max-width: 900px) {
+          .about-banner {
+            height: auto;
+            min-height: 360px;
+          }
+
+          .about-banner-overlay {
+            background: linear-gradient(
+              180deg,
+              rgba(12, 25, 48, 0.84) 0%,
+              rgba(12, 25, 48, 0.72) 60%,
+              rgba(12, 25, 48, 0.9) 100%
+            );
+          }
+
+          .about-banner-content {
+            padding: 112px 6% 44px;
+            justify-content: center;
+          }
+
+          .about-banner-inner {
+            text-align: center;
+            max-width: 520px;
+          }
+
+          .about-banner-divider {
+            justify-content: center;
+            margin: 18px 0;
+          }
+
+          .about-banner-tagline {
+            font-size: 14px;
+          }
+
+          .about-story {
+            padding: 64px 6%;
+          }
+
+          .about-story-grid {
+            grid-template-columns: 1fr;
+            gap: 36px;
+          }
+
+          .about-image-frame {
+            height: 360px;
+            max-width: 440px;
+            margin: 0 auto;
+          }
+
+          .about-corner-tl,
+          .about-corner-br {
+            width: 48px;
+            height: 48px;
+          }
+
+          .about-eyebrow {
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+          }
+
+          .about-copy {
+            line-height: 1.8;
+          }
+
+          .about-vm {
+            padding: 64px 6% 76px;
+          }
+
+          .about-vm-header {
+            margin-bottom: 40px;
+          }
+
+          .about-vm-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+          }
+
+          .about-vm-card {
+            padding: 34px 26px;
+            min-height: 0;
+          }
+
+          .about-vm-letter {
+            font-size: 68px;
+            right: 18px;
+            bottom: 8px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .about-image-frame {
+            height: 300px;
+          }
+
+          .about-banner-title {
+            font-size: 42px;
+          }
+
+          .about-banner-subtitle {
+            font-size: 36px;
+          }
+        }
+      `}</style>
+
+      {/* SECTION 1 - ABOUT PAGE BANNER */}
+      <section className="about-banner">
+        <Image
+          src="/alterbanner.png"
+          alt="The Rings Hotel"
+          fill
+          priority
+          sizes="100vw"
           style={{
-            width: "65px",
-            height: "1px",
-            background: "#D6A62E",
+            objectFit: "cover",
+            objectPosition: "center",
           }}
         />
 
-        <span
-          style={{
-            width: "10px",
-            height: "10px",
-            background: "#D6A62E",
-            transform: "rotate(45deg)",
-          }}
-        />
+        <div className="about-banner-overlay" />
 
-        <span
-          style={{
-            width: "30px",
-            height: "1px",
-            background: "#D6A62E",
-          }}
-        />
-      </div>
+        <div className="about-banner-content">
+          <div className="about-banner-inner">
+            <h1 className="about-banner-title">About</h1>
 
-      {/* SHORT TAGLINE */}
-      <p
-        style={{
-          color: "#F2E8D0",
-          fontFamily: "var(--font-body), sans-serif",
-          fontSize: "16px",
-          letterSpacing: "1px",
-          lineHeight: "1.7",
-          margin: 0,
-        }}
-      >
-        Comfort, elegance and warm hospitality.
-      </p>
-    </div>
-  </div>
+            <h2 className="about-banner-subtitle">The Rings Hotel</h2>
 
-  {/* BOTTOM GOLD BORDER */}
-  <div
-    style={{
-      position: "absolute",
-      bottom: 0,
-      left: 0,
-      width: "100%",
-      height: "4px",
-      background:
-        "linear-gradient(90deg, #9A762A, #F5D58D, #D6A62E)",
-      zIndex: 3,
-    }}
-  />
-</section>
-
-      {/* =====================================================
-          SECTION 2 - ABOUT THE RINGS HOTEL
-      ===================================================== */}
-
-      <section
-        style={{
-          width: "100%",
-          padding: "110px 7%",
-          background: cream,
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1250px",
-            margin: "auto",
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            alignItems: "center",
-            gap: "75px",
-          }}
-        >
-          {/* LEFT IMAGE */}
-          <div
-            style={{
-              position: "relative",
-              width: "100%",
-              height: "550px",
-              padding: "12px",
-              border: `1px solid ${gold}`,
-            }}
-          >
-            <div
-              style={{
-                width: "100%",
-                height: "100%",
-                position: "relative",
-                overflow: "hidden",
-                background: navy,
-              }}
-            >
-              <Image
-    src="/hotel-building.png"
-    alt="The Rings Hotel accommodation"
-    fill
-    priority
-    sizes="(max-width: 768px) 90vw, 45vw"
-    style={{
-      objectFit: "contain",
-      objectPosition: "center",
-    }}
-  />
-            </div>
-
-            {/* Top Left Decoration */}
-            <div
-              style={{
-                position: "absolute",
-                top: "-8px",
-                left: "-8px",
-                width: "75px",
-                height: "75px",
-                borderTop: `3px solid ${gold}`,
-                borderLeft: `3px solid ${gold}`,
-                pointerEvents: "none",
-              }}
-            />
-
-            {/* Bottom Right Decoration */}
-            <div
-              style={{
-                position: "absolute",
-                bottom: "-8px",
-                right: "-8px",
-                width: "75px",
-                height: "75px",
-                borderBottom: `3px solid ${gold}`,
-                borderRight: `3px solid ${gold}`,
-                pointerEvents: "none",
-              }}
-            />
-          </div>
-
-          {/* RIGHT CONTENT */}
-          <div>
-            <p
-              style={{
-                color: gold,
-                fontSize: "12px",
-                letterSpacing: "5px",
-                fontWeight: "700",
-                marginBottom: "20px",
-              }}
-            >
-              WELCOME TO THE RINGS HOTEL
-            </p>
-
-            <h2
-              style={{
-                fontFamily: "var(--font-heading), serif",
-                fontSize: "clamp(36px, 4vw, 56px)",
-                color: navy,
-                fontWeight: "500",
-                lineHeight: "1.2",
-                margin: "0 0 25px",
-              }}
-            >
-              A Timeless Stay,
-              <br />
-
+            <div className="about-banner-divider">
               <span
                 style={{
-                  color: gold,
-                  fontStyle: "italic",
+                  width: "65px",
+                  height: "1px",
+                  background: gold,
                 }}
-              >
+              />
+              <span
+                style={{
+                  width: "10px",
+                  height: "10px",
+                  background: gold,
+                  transform: "rotate(45deg)",
+                }}
+              />
+              <span
+                style={{
+                  width: "30px",
+                  height: "1px",
+                  background: gold,
+                }}
+              />
+            </div>
+
+            <p className="about-banner-tagline">
+              Comfort, elegance and warm hospitality.
+            </p>
+          </div>
+        </div>
+
+        <div
+          style={{
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            width: "100%",
+            height: "4px",
+            background: "linear-gradient(90deg, #9A762A, #F5D58D, #D6A62E)",
+            zIndex: 3,
+          }}
+        />
+      </section>
+
+      {/* SECTION 2 - ABOUT THE RINGS HOTEL */}
+      <section className="about-story">
+        <div className="about-story-grid">
+          <div className="about-image-frame">
+            <div className="about-image-inner">
+              <Image
+                src="/hotel-building.png"
+                alt="The Rings Hotel accommodation"
+                fill
+                priority
+                sizes="(max-width: 900px) 90vw, 45vw"
+                style={{
+                  objectFit: "contain",
+                  objectPosition: "center",
+                }}
+              />
+            </div>
+
+            <div className="about-corner-tl" />
+            <div className="about-corner-br" />
+          </div>
+
+          <div>
+            <p className="about-eyebrow">WELCOME TO THE RINGS HOTEL</p>
+
+            <h2 className="about-heading">
+              A Timeless Stay,
+              <br />
+              <span style={{ color: gold, fontStyle: "italic" }}>
                 A Memorable Experience
               </span>
             </h2>
@@ -296,38 +437,19 @@ export default function AboutPage() {
               }}
             />
 
-            <p
-              style={{
-                color: "#555555",
-                fontSize: "15px",
-                lineHeight: "2",
-                marginBottom: "20px",
-                fontFamily: "var(--font-body), sans-serif",
-              }}
-            >
-              Welcome to The Rings Hotel, where comfort, elegance
-              and warm hospitality come together to create a
-              memorable experience. We believe every stay should
-              feel special, with thoughtfully designed spaces and
-              welcoming service.
+            <p className="about-copy">
+              Welcome to The Rings Hotel, where comfort, elegance and warm
+              hospitality come together to create a memorable experience. We
+              believe every stay should feel special, with thoughtfully designed
+              spaces and welcoming service.
             </p>
 
-            <p
-              style={{
-                color: "#555555",
-                fontSize: "15px",
-                lineHeight: "2",
-                marginBottom: "35px",
-                fontFamily: "var(--font-body), sans-serif",
-              }}
-            >
-              Whether you are visiting for business or leisure,
-              our focus is to provide a relaxing atmosphere,
-              comfortable accommodation and attentive hospitality
-              throughout your stay.
+            <p className="about-copy about-copy--last">
+              Whether you are visiting for business or leisure, our focus is to
+              provide a relaxing atmosphere, comfortable accommodation and
+              attentive hospitality throughout your stay.
             </p>
 
-            {/* HOTEL SIGNATURE */}
             <div
               style={{
                 borderLeft: `3px solid ${gold}`,
@@ -361,38 +483,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* =====================================================
-          SECTION 3 - VISION & MISSION
-      ===================================================== */}
-
-      <section
-        style={{
-          width: "100%",
-          padding: "100px 7% 115px",
-          background: navy,
-          position: "relative",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1200px",
-            margin: "auto",
-          }}
-        >
-          {/* SECTION HEADING */}
-          <div
-            style={{
-              textAlign: "center",
-              marginBottom: "65px",
-            }}
-          >
+      {/* SECTION 3 - VISION & MISSION */}
+      <section className="about-vm">
+        <div className="about-vm-inner">
+          <div className="about-vm-header">
             <p
               style={{
                 color: lightGold,
                 fontSize: "12px",
                 letterSpacing: "5px",
                 fontWeight: "600",
-                marginBottom: "18px",
+                margin: "0 0 18px",
               }}
             >
               WHAT DEFINES US
@@ -407,18 +508,10 @@ export default function AboutPage() {
                 margin: 0,
               }}
             >
-              Our Vision &{" "}
-              <span
-                style={{
-                  color: gold,
-                  fontStyle: "italic",
-                }}
-              >
-                Mission
-              </span>
+              Our Vision &amp;{" "}
+              <span style={{ color: gold, fontStyle: "italic" }}>Mission</span>
             </h2>
 
-            {/* DECORATIVE DIVIDER */}
             <div
               style={{
                 display: "flex",
@@ -435,7 +528,6 @@ export default function AboutPage() {
                   background: gold,
                 }}
               />
-
               <span
                 style={{
                   width: "9px",
@@ -444,7 +536,6 @@ export default function AboutPage() {
                   transform: "rotate(45deg)",
                 }}
               />
-
               <span
                 style={{
                   width: "55px",
@@ -460,34 +551,16 @@ export default function AboutPage() {
                 fontSize: "15px",
                 lineHeight: "1.8",
                 maxWidth: "650px",
-                margin: "auto",
+                margin: "0 auto",
               }}
             >
-              Guided by our commitment to hospitality, we strive
-              to make every guest experience comfortable,
-              welcoming and memorable.
+              Guided by our commitment to hospitality, we strive to make every
+              guest experience comfortable, welcoming and memorable.
             </p>
           </div>
 
-          {/* VISION & MISSION GRID */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "30px",
-            }}
-          >
-            {/* VISION CARD */}
-            <div
-              style={{
-                position: "relative",
-                padding: "55px 45px",
-                minHeight: "310px",
-                border: "1px solid rgba(214,166,46,0.55)",
-                background:
-                  "linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015))",
-              }}
-            >
+          <div className="about-vm-grid">
+            <div className="about-vm-card">
               <span
                 style={{
                   color: gold,
@@ -528,37 +601,17 @@ export default function AboutPage() {
                   margin: 0,
                 }}
               >
-                To become a preferred destination for travellers
-                by creating exceptional hospitality experiences
-                built on comfort, quality and genuine care.
+                To become a preferred destination for travellers by creating
+                exceptional hospitality experiences built on comfort, quality and
+                genuine care.
               </p>
 
-              <div
-                style={{
-                  position: "absolute",
-                  right: "25px",
-                  bottom: "15px",
-                  color: "rgba(214,166,46,0.12)",
-                  fontSize: "90px",
-                  fontFamily: "var(--font-heading), serif",
-                  pointerEvents: "none",
-                }}
-              >
+              <div className="about-vm-letter" aria-hidden="true">
                 V
               </div>
             </div>
 
-            {/* MISSION CARD */}
-            <div
-              style={{
-                position: "relative",
-                padding: "55px 45px",
-                minHeight: "310px",
-                border: "1px solid rgba(214,166,46,0.55)",
-                background:
-                  "linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015))",
-              }}
-            >
+            <div className="about-vm-card">
               <span
                 style={{
                   color: gold,
@@ -599,23 +652,12 @@ export default function AboutPage() {
                   margin: 0,
                 }}
               >
-                To deliver warm and personalised service,
-                maintain comfortable accommodation and create
-                a welcoming environment where every guest
+                To deliver warm and personalised service, maintain comfortable
+                accommodation and create a welcoming environment where every guest
                 feels valued.
               </p>
 
-              <div
-                style={{
-                  position: "absolute",
-                  right: "25px",
-                  bottom: "15px",
-                  color: "rgba(214,166,46,0.12)",
-                  fontSize: "90px",
-                  fontFamily: "var(--font-heading), serif",
-                  pointerEvents: "none",
-                }}
-              >
+              <div className="about-vm-letter" aria-hidden="true">
                 M
               </div>
             </div>
