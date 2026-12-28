@@ -1,13 +1,38 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
   cacheComponents: true,
-  partialPrefetching: true,
+  experimental: {
+    partialPrefetching: true,
+  },
+  images: {
+    unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "commons.wikimedia.org",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "vivekanandahouse.org",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "images.indianexpress.com",
+        pathname: "/**",
+      },
+    ],
+  },
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+      "@tailwindcss/turbopack": {
+        loaders: [],
       },
     },
   },
