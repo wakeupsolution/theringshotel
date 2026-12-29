@@ -486,7 +486,7 @@ export default function Footer() {
           <div className="footer-socials">
             {[
               { name: "FB", href: "#" },
-              { name: "IG", href: "#" },
+              { name: "IG", href: "https://www.instagram.com/therings_hotel/" },
               { name: "YT", href: "#" },
             ].map((social) => (
               <a

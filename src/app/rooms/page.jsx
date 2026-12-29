@@ -6,7 +6,7 @@ import Image from "next/image";
 const rooms = [
   {
     id: "01",
-    name: "Suite 1",
+    name: "Suite Room",
     subtitle: "Classic Elegance",
     description:
       "Experience a relaxing stay in an elegant setting, thoughtfully designed to bring together comfort, convenience and warm hospitality.",
@@ -29,7 +29,7 @@ const rooms = [
   },
   {
     id: "02",
-    name: "Suite 2",
+    name: "Deluxe Room",
     subtitle: "Premium Comfort",
     description:
       "Enjoy a welcoming atmosphere with beautiful interiors and thoughtfully arranged spaces, created to make every stay comfortable and memorable.",
@@ -41,12 +41,12 @@ const rooms = [
       "Electric Kettle",
       "24/7 Hot Water",
     ],
-    mainImage: "/luxury-suite-1.jpg",
+    mainImage: "/deluex1.jpg",
     gallery: [
-      "/luxury-suite-1.jpg",
-      "/luxury-suite-2.jpg",
-      "/luxury-suite-3.jpg",
-      "/luxury-suite-4.jpg",
+      "/deluex1.jpg",
+      "/deluex2.jpg",
+      "/deluex3.jpg",
+      "/deluex4.jpg",
     ],
     dark: true,
   },

@@ -13,51 +13,54 @@ export default function RoomsSection() {
     amber: "#FFB547",
   };
 
-  const suites = [
-    {
-      number: "01",
-      name: "Luxury Suite",
-      subtitle: "A Refined Experience",
-      description:
-        "Discover a beautiful blend of comfort and elegance. Our Luxury Suite offers thoughtfully designed interiors, relaxing surroundings and everything you need for a memorable stay.",
-      features: [
-        "Elegant Bedroom",
-        "Premium Bedding",
-        "Air Conditioning",
-        "Modern Bathroom",
-        "Complimentary Wi-Fi",
-        "24/7 Guest Assistance",
-      ],
-      images: [
-        "/luxury-suite-1.jpg",
-        "/luxury-suite-2.jpg",
-        "/luxury-suite-3.jpg",
-      ],
-      href: "/rooms",
-    },
+const suites = [
+  {
+    number: "01",
+    name: "Luxury Suite",
+    subtitle: "A Refined Stay",
+    description:
+      "Experience comfort and elegance in our beautifully designed Luxury Suite, offering a relaxing atmosphere and all the essential amenities for a pleasant stay.",
+    features: [
+      "Elegant Bedroom",
+      "Comfortable Bedding",
+      "Air Conditioning",
+      "Modern Bathroom",
+      "Complimentary Wi-Fi",
+      "24/7 Guest Assistance",
+    ],
+    images: [
+      "/luxury-suite-1.jpg",
+      "/executive-suite-4.jpg",
+      "/executive-suite-1.jpg",
+      "/luxury-suite-3.jpg",
+    ],
+    href: "/rooms",
+  },
 
-    {
-      number: "02",
-      name: "Executive Suite",
-      subtitle: "Experience Elevated Comfort",
-      description:
-        "Enjoy a more spacious and sophisticated stay with our Executive Suite. Designed with attention to detail, it offers an inviting atmosphere for guests seeking additional comfort and privacy.",
-      features: [
-        "Spacious Bedroom",
-        "Premium Interiors",
-        "Air Conditioning",
-        "Modern Bathroom",
-        "Complimentary Wi-Fi",
-        "24/7 Guest Assistance",
-      ],
-      images: [
-        "/executive-suite-1.jpg",
-        "/executive-suite-2.jpg",
-        "/executive-suite-3.jpg",
-      ],
-      href: "/rooms",
-    },
-  ];
+  {
+    number: "02",
+    name: "Deluxe Room",
+    subtitle: "Comfort Meets Elegance",
+    description:
+      "Enjoy a premium stay in our Deluxe Room, thoughtfully designed with modern interiors, enhanced comfort and quality amenities.",
+    features: [
+      "Premium Bedroom",
+      "Luxury Bedding",
+      "Air Conditioning",
+      "Modern Bathroom",
+      "Complimentary Wi-Fi",
+      "24/7 Guest Assistance",
+    ],
+    images: [
+    
+      "/deluex1.jpg",
+      "/deluex2.jpg",
+      "/deluex3.jpg",
+      "/deluex4.jpg",
+    ],
+    href: "/rooms",
+  },
+];
 
   const [activeImages, setActiveImages] = useState([0, 0]);
   const [hoveredSuite, setHoveredSuite] = useState(null);
