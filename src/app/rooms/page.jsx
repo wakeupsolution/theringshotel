@@ -246,6 +246,7 @@ export default function RoomsPage() {
       {rooms.map((room) => (
         <section
           key={room.id}
+           id={`room-${room.id}`}
           style={{
             width: "100%",
             background: room.dark ? navy : cream,

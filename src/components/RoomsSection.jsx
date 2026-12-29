@@ -539,27 +539,27 @@ const suites = [
 
                 {/* BOOKING BUTTON */}
 
-                <Link
-                  href={suite.href}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "18px",
-                    padding: "15px 25px",
-                    backgroundColor: colors.navy,
-                    color: colors.cream,
-                    border: `1px solid ${colors.gold}`,
-                    textDecoration: "none",
-                    fontSize: "11px",
-                    fontWeight: 700,
-                    letterSpacing: "1.8px",
-                    textTransform: "uppercase",
-                    transition: "all 0.35s ease",
-                  }}
-                >
-                  EXPLORE SUITE <span>↗</span>
-                </Link>
+               <Link
+  href={`/rooms#room-${suite.number}`}
+  style={{
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "18px",
+    padding: "15px 25px",
+    backgroundColor: colors.navy,
+    color: colors.cream,
+    border: `1px solid ${colors.gold}`,
+    textDecoration: "none",
+    fontSize: "11px",
+    fontWeight: 700,
+    letterSpacing: "1.8px",
+    textTransform: "uppercase",
+  }}
+>
+  {index === 0 ? "EXPLORE SUITE" : "EXPLORE DELUXE"}
+  <span>↗</span>
+</Link>
 
               </div>
 
