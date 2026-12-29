@@ -5,9 +5,12 @@ import RoomsSection from "@/components/RoomsSection";
 import FacilitiesSection from "@/components/FacilitiesSection";
 import WhyChooseSection from "@/components/WhyChooseSection";
 import GallerySection from "@/components/GallerySection";
+import SeoJsonLd from "@/seo/components/SeoJsonLd";
+export { homeMetadata as metadata } from "@/seo/metadata";
 export default function Home() {
   return (
-    <main>
+    <>
+      <main>
       {/* HERO SECTION */}
       <Hero />
 
@@ -27,6 +30,8 @@ export default function Home() {
 <GallerySection/>
  <FacilitiesSection />
       
-    </main>
+      </main>
+      <SeoJsonLd page="home" />
+    </>
   );
 }
