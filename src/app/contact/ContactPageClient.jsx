@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import {handleSubmit} from "@/app/lib/handleSubmit"
 const navy = "#16284C";
 const cream = "#F2E8D0";
 const gold = "#D6A62E";
@@ -40,25 +41,7 @@ export default function ContactPage() {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    const subject = encodeURIComponent(
-      form.subject || "Hotel Enquiry"
-    );
-
-    const body = encodeURIComponent(
-      `New Enquiry - The Rings Hotel\n\n` +
-      `Name: ${form.name}\n` +
-      `Email: ${form.email}\n` +
-      `Phone: ${form.phone}\n` +
-      `Subject: ${form.subject}\n\n` +
-      `Message:\n${form.message}`
-    );
-
-    window.location.href =
-      `mailto:${HOTEL_EMAIL}?subject=${subject}&body=${body}`;
-  };
+ 
 
   const contactCards = [
     {
@@ -502,7 +485,7 @@ export default function ContactPage() {
           {/* RIGHT FORM */}
 
           <form
-            onSubmit={handleSubmit}
+            onSubmit={(e) => handleSubmit(e, "/api/send-enquiry")}
             style={{
               background: "#F9F4E9",
               padding: isMobile ? "25px 20px" : "35px",
