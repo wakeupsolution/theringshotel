@@ -1,11 +1,10 @@
-
 import Link from "next/link";
 
 export default function FloatIcon() {
   const phone = "7871907000";
 
   const whatsappMessage = encodeURIComponent(
-    "Hello The Rings Hotel, I would like to know more about room availability and booking."
+    "Hello The Rings Hotel, I would like to know more about room availability and booking.",
   );
 
   return (
@@ -175,11 +174,12 @@ export default function FloatIcon() {
       `}</style>
 
       <div className="rings-floating-container">
-
         {/* BOOKING */}
 
         <Link
-          href="/contact"
+          href="https://bookings.skyrooms.in/roombooking?bkgpropid=1265&&bkgrooms=1"
+          target="_blank"
+          rel="noopener noreferrer"
           className="rings-float-circle rings-booking-btn"
           aria-label="Book Now"
           title="Book Now"
@@ -244,7 +244,6 @@ export default function FloatIcon() {
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.26-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 19.05 4.9 9.85 9.85 0 0 0 12.04 2zm0 18.16h-.01a8.24 8.24 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.27-4.39c0-4.56 3.71-8.27 8.28-8.27 2.21 0 4.29.86 5.85 2.43a8.21 8.21 0 0 1 2.42 5.85c0 4.56-3.71 8.24-8.28 8.24z" />
           </svg>
         </Link>
-
       </div>
     </>
   );

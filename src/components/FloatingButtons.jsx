@@ -171,7 +171,9 @@ export default function FloatingButtons() {
 
         {/* BOOKING BUTTON */}
         <a
-          href="/booking"
+          href="https://bookings.skyrooms.in/roombooking?bkgpropid=1265&&bkgrooms=1"
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="Book a room at The Rings Hotel"
           className="rings-dock-link rings-dock-book"
         >

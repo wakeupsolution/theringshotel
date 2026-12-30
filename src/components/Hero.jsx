@@ -601,7 +601,9 @@ export default function Hero() {
           <div className="hotel-hero-buttons">
             {/* PRIMARY BUTTON */}
             <Link
-              href="/contact"
+              href="https://bookings.skyrooms.in/roombooking?bkgpropid=1265&&bkgrooms=1"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hotel-btn"
               onMouseEnter={() => setPrimaryHovered(true)}
               onMouseLeave={() => setPrimaryHovered(false)}

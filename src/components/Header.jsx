@@ -102,20 +102,17 @@ export default function Header() {
     <header
       style={{
         width: "100%",
-        height: isMobile
-          ? "78px"
-          : scrolled
-            ? "86px"
-            : "116px",
+        height: isMobile ? "78px" : scrolled ? "86px" : "116px",
 
         position: "fixed",
         top: 0,
         left: 0,
         zIndex: 999,
 
-        background: scrolled || menuOpen
-          ? colors.deepNavy
-          : "linear-gradient(180deg, rgba(14,25,48,0.72), rgba(14,25,48,0.15))",
+        background:
+          scrolled || menuOpen
+            ? colors.deepNavy
+            : "linear-gradient(180deg, rgba(14,25,48,0.72), rgba(14,25,48,0.15))",
 
         backdropFilter: "blur(12px)",
         WebkitBackdropFilter: "blur(12px)",
@@ -127,7 +124,6 @@ export default function Header() {
         transition: "all 0.4s ease",
       }}
     >
-
       {/* TOP GOLD DECORATIVE LINE */}
 
       <div
@@ -156,22 +152,20 @@ export default function Header() {
           justifyContent: "space-between",
         }}
       >
-
         {!isMobile ? (
           <>
-
             {/* LEFT NAVIGATION */}
 
             <div
-  style={{
-    flex: "1 1 0%",
-    display: "flex",
-    alignItems: "center",
-    gap: "80px",
-    justifyContent: "center",
-    marginLeft: "-137px",
-  }}
->
+              style={{
+                flex: "1 1 0%",
+                display: "flex",
+                alignItems: "center",
+                gap: "80px",
+                justifyContent: "center",
+                marginLeft: "-137px",
+              }}
+            >
               {leftLinks.map(renderDesktopLink)}
             </div>
 
@@ -204,8 +198,7 @@ export default function Header() {
                 border: `1px solid ${colors.borderGold}`,
                 borderTop: "none",
 
-                borderRadius:
-                  "0 0 50% 50% / 0 0 35% 35%",
+                borderRadius: "0 0 50% 50% / 0 0 35% 35%",
 
                 boxShadow: `
                   0 12px 35px rgba(0,0,0,0.22),
@@ -217,7 +210,6 @@ export default function Header() {
                 transition: "all 0.4s ease",
               }}
             >
-
               {/* LOGO */}
 
               <Image
@@ -230,12 +222,10 @@ export default function Header() {
                   width: scrolled ? "135px" : "175px",
                   height: scrolled ? "90px" : "125px",
                   objectFit: "contain",
-                  filter:
-                    "drop-shadow(0 3px 10px rgba(0,0,0,0.25))",
+                  filter: "drop-shadow(0 3px 10px rgba(0,0,0,0.25))",
                   transition: "all 0.4s ease",
                 }}
               />
-
             </Link>
 
             {/* RIGHT NAVIGATION */}
@@ -249,15 +239,11 @@ export default function Header() {
                 gap: "80px",
               }}
             >
-
               {rightLinks.map(renderDesktopLink)}
-
             </div>
-
           </>
         ) : (
           <>
-
             {/* LEFT BALANCING SPACER (keeps logo strictly centered) */}
 
             <div style={{ width: "40px", height: "40px", flexShrink: 0 }} />
@@ -383,10 +369,8 @@ export default function Header() {
                 }}
               />
             </button>
-
           </>
         )}
-
       </div>
 
       {/* MOBILE NAVIGATION */}
@@ -408,9 +392,7 @@ export default function Header() {
             flexDirection: "column",
             alignItems: "center",
 
-            padding: menuOpen
-              ? "24px 8% 40px"
-              : "0 8%",
+            padding: menuOpen ? "24px 8% 40px" : "0 8%",
 
             maxHeight: menuOpen ? "100vh" : "0px",
             opacity: menuOpen ? 1 : 0,
@@ -418,14 +400,11 @@ export default function Header() {
             overflow: "hidden",
             pointerEvents: menuOpen ? "auto" : "none",
 
-            borderBottom: menuOpen
-              ? `1px solid ${colors.borderGold}`
-              : "none",
+            borderBottom: menuOpen ? `1px solid ${colors.borderGold}` : "none",
 
             transition: "all 0.4s ease",
           }}
         >
-
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -442,8 +421,7 @@ export default function Header() {
                 textTransform: "uppercase",
                 letterSpacing: "3px",
                 padding: "16px 0",
-                borderBottom:
-                  "1px solid rgba(242,232,208,0.08)",
+                borderBottom: "1px solid rgba(242,232,208,0.08)",
               }}
             >
               {link.name}
@@ -451,7 +429,9 @@ export default function Header() {
           ))}
 
           <Link
-            href="/contact"
+            href="https://bookings.skyrooms.in/roombooking?bkgpropid=1265&&bkgrooms=1"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setMenuOpen(false)}
             onMouseEnter={() => setCtaHovered(true)}
             onMouseLeave={() => setCtaHovered(false)}
@@ -473,10 +453,8 @@ export default function Header() {
           >
             Book Your Stay ↗
           </Link>
-
         </nav>
       )}
-
     </header>
   );
 }

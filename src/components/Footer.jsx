@@ -459,7 +459,9 @@ export default function Footer() {
           </h2>
         </div>
 
-        <Link href="/contact" className="footer-cta-btn">
+        <Link href="https://bookings.skyrooms.in/roombooking?bkgpropid=1265&&bkgrooms=1"
+            target="_blank"
+            rel="noopener noreferrer"className="footer-cta-btn">
           Book Your Stay ↗
         </Link>
       </div>
